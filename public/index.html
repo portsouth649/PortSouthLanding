@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PortSouth Workstation — Your AI Executive Team</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #040f1e;
+            color: #fff;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 60px;
+            border-bottom: 0.5px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-logo img {
+            height: 90px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #4db8ff;
+        }
+
+        .nav-cta {
+            background: #1a7fc4;
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: 25px;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 40px 80px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(77,184,255,0.1);
+            border: 0.5px solid rgba(77,184,255,0.3);
+            color: #4db8ff;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #fff;
+        }
+
+        .hero h1 span {
+            color: #4db8ff;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .waitlist-form {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .waitlist-form input {
+            padding: 14px 20px;
+            border-radius: 25px;
+            border: 0.5px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 15px;
+            width: 280px;
+            outline: none;
+        }
+
+        .waitlist-form input:focus {
+            border-color: #4db8ff;
+        }
+
+        .waitlist-form input::placeholder {
+            color: rgba(255,255,255,0.3);
+        }
+
+        .waitlist-btn {
+            padding: 14px 32px;
+            border-radius: 25px;
+            background: #1a7fc4;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .hero-note {
+            font-size: 13px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .hero-note span {
+            color: #c9a84c;
+        }
+
+        .problem {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-label {
+            font-size: 12px;
+            letter-spacing: 2px;
+            color: #4db8ff;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .problem h2 {
+            font-size: 36px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .problem p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.8;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .pain-points {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 50px;
+        }
+
+        .pain-card {
+            background: rgba(255,255,255,0.03);
+            border: 0.5px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: left;
+        }
+
+        .pain-icon {
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .pain-card h3 {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .pain-card p {
+            font-size: 14px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.6;
+        }
+
+        .solution {
+            padding: 80px 40px;
+            background: rgba(255,255,255,0.02);
+            text-align: center;
+        }
+
+        .solution h2 {
+            font-size: 36px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .solution p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.6);
+            max-width: 600px;
+            margin: 0 auto 50px;
+            line-height: 1.8;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .team-card {
+            background: rgba(255,255,255,0.03);
+            border: 0.5px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        .team-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(77,184,255,0.3);
+            margin-bottom: 12px;
+        }
+
+        .team-card h3 {
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .team-card p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+        }
+
+        .team-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #2ecc71;
+            margin: 10px auto 0;
+        }
+
+        .pricing {
+            padding: 80px 40px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .pricing h2 {
+            font-size: 36px;
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .pricing p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .pricing-card {
+            background: rgba(255,255,255,0.03);
+            border: 0.5px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 32px 24px;
+            text-align: left;
+        }
+
+        .pricing-card.featured {
+            border-color: #4db8ff;
+            background: rgba(77,184,255,0.05);
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            background: #4db8ff;
+            color: #040f1e;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 1px;
+        }
+
+        .pricing-tier {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .pricing-price {
+            font-size: 36px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .pricing-price span {
+            font-size: 16px;
+            font-weight: 400;
+            color: rgba(255,255,255,0.4);
+        }
+
+        .pricing-desc {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .pricing-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .pricing-features li {
+            font-size: 13px;
+            color: rgba(255,255,255,0.7);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pricing-features li::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #4db8ff;
+            flex-shrink: 0;
+        }
+
+        .final-cta {
+            padding: 100px 40px;
+            text-align: center;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .final-cta h2 {
+            font-size: 40px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .final-cta p {
+            font-size: 17px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 40px;
+        }
+
+        footer {
+            padding: 30px 60px;
+            border-top: 0.5px solid rgba(255,255,255,0.08);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        footer p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        .footer-tagline {
+            font-size: 13px;
+            color: #c9a84c;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="nav-logo">
+        <img src="pslogo.png" alt="PortSouth" />
+    </div>
+    <div class="nav-links">
+        <a href="#solution">The Team</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#demo">Demo</a>
+        <a href="#about">About</a>
+        <a href="#waitlist">Join Waitlist</a>
+    </div>
+    <a href="#waitlist" class="nav-cta">Get Started</a>
+</nav>
+
+<section class="hero" id="waitlist">
+    <div class="hero-badge">Now Accepting Founding Members</div>
+    <h1>Your AI Executive Team.<br><span>Fraction of the Cost.</span><br>All of the Expertise.</h1>
+    <p>Stop wearing every hat alone. PortSouth gives coastal and maritime small businesses a complete AI powered executive team — strategy, finance, marketing, operations, and more — ready to work the moment you log in.</p>
+
+    <div class="waitlist-form">
+        <input type="email" placeholder="Enter your email address" id="emailInput" />
+        <button class="waitlist-btn" onclick="joinWaitlist()">Claim My Spot</button>
+    </div>
+    <p class="hero-note">Founding members get <span>40% off launch pricing — forever.</span> No credit card required.</p>
+</section>
+
+<section class="problem" id="features">
+    <div class="section-label">The Problem</div>
+    <h2>Running a small business shouldn't mean doing every job yourself</h2>
+    <p>You started your business because you're great at what you do — not because you wanted to become a marketer, accountant, strategist, and customer service rep all at once. But hiring real executives? That's half a million dollars a year you don't have.</p>
+
+    <div class="pain-points">
+        <div class="pain-card">
+            <div class="pain-icon">📊</div>
+            <h3>No financial guidance</h3>
+            <p>Making money decisions without a CFO means guessing. And guessing is expensive.</p>
+        </div>
+        <div class="pain-card">
+            <div class="pain-icon">📣</div>
+            <h3>Marketing falls through</h3>
+            <p>No time, no strategy, no consistency. Your competitors are showing up where you aren't.</p>
+        </div>
+        <div class="pain-card">
+            <div class="pain-icon">🔥</div>
+            <h3>Always putting out fires</h3>
+            <p>Without operations support you're reactive all day instead of building something that lasts.</p>
+        </div>
+    </div>
+</section>
+
+<section class="solution" id="solution">
+    <div class="section-label">The Solution</div>
+    <h2>Meet your new executive team</h2>
+    <p>Seven specialized AI executives — each an expert in their lane, each calibrated to your industry, each ready the moment you log in.</p>
+
+    <div class="team-grid">
+        <div class="team-card">
+            <img src="Nova.png" alt="Nova" />
+            <h3>Nova</h3>
+            <p>Chief Strategy Officer</p>
+            <div class="team-dot"></div>
+        </div>
+        <div class="team-card">
+            <img src="Cora.png" alt="Cora" />
+            <h3>Cora</h3>
+            <p>Creative Director</p>
+            <div class="team-dot"></div>
+        </div>
+        <div class="team-card">
+            <img src="Marcus.png" alt="Marcus" />
+            <h3>Marcus</h3>
+            <p>Chief Financial Officer</p>
+            <div class="team-dot"></div>
+        </div>
+        <div class="team-card">
+            <img src="Riley.png" alt="Riley" />
+            <h3>Riley</h3>
+            <p>Chief Operating Officer</p>
+            <div class="team-dot"></div>
+        </div>
+        <div class="team-card">
+            <img src="Tiffany.png" alt="Tiffany" />
+            <h3>Tiffany</h3>
+            <p>Head of Customer Experience</p>
+            <div class="team-dot"></div>
+        </div>
+        <div class="team-card">
+            <img src="Leo.png" alt="Leo" />
+            <h3>Leo</h3>
+            <p>Head of Marketing & Growth</p>
+            <div class="team-dot"></div>
+        </div>
+        <div class="team-card">
+            <img src="Quan.png" alt="Quan" />
+            <h3>Quan</h3>
+            <p>Chief Technology Officer</p>
+            <div class="team-dot"></div>
+        </div>
+    </div>
+</section>
+
+<section class="pricing" id="pricing">
+    <div class="section-label">Pricing</div>
+    <h2>Simple, transparent pricing</h2>
+    <p>Choose the plan that fits where your business is right now. Upgrade anytime.</p>
+
+    <div class="pricing-grid">
+        <div class="pricing-card">
+            <div class="pricing-tier">STARTER</div>
+            <div class="pricing-price">$49<span>/mo</span></div>
+            <div class="pricing-desc">Perfect for solo operators just getting started with AI support.</div>
+            <ul class="pricing-features">
+                <li>3 AI executives</li>
+                <li>Daily briefings</li>
+                <li>Industry calibration</li>
+                <li>Email support</li>
+            </ul>
+        </div>
+        <div class="pricing-card featured">
+            <div class="pricing-badge">MOST POPULAR</div>
+            <div class="pricing-tier">PROFESSIONAL</div>
+            <div class="pricing-price">$99<span>/mo</span></div>
+            <div class="pricing-desc">The full executive team for growing businesses ready to scale.</div>
+            <ul class="pricing-features">
+                <li>All 7 AI executives</li>
+                <li>Voice daily briefings</li>
+                <li>Lead and booking tracking</li>
+                <li>Priority support</li>
+                <li>Custom workstation</li>
+            </ul>
+        </div>
+        <div class="pricing-card">
+            <div class="pricing-tier">ENTERPRISE</div>
+            <div class="pricing-price">$199<span>/mo</span></div>
+            <div class="pricing-desc">For established businesses needing deeper customization and control.</div>
+            <ul class="pricing-features">
+                <li>Everything in Professional</li>
+                <li>White label options</li>
+                <li>API access</li>
+                <li>Dedicated onboarding</li>
+                <li>Custom integrations</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="final-cta" id="about">
+    <h2>Ready to stop doing it all alone?</h2>
+    <p>Join the waitlist today and lock in founding member pricing before we launch.</p>
+    <div class="waitlist-form">
+        <input type="email" placeholder="Enter your email address" id="emailInput2" />
+        <button class="waitlist-btn" onclick="joinWaitlist2()">Claim My Spot</button>
+    </div>
+    <p class="hero-note" style="margin-top:16px;">Founding members get <span style="color:#c9a84c;">40% off launch pricing — forever.</span></p>
+</section>
+
+<footer>
+    <div class="nav-logo">
+        <img src="pslogo.png" alt="PortSouth" style="height:90px;" />
+    </div>
+    <p>© 2026 PortSouth. All rights reserved.</p>
+    <div class="footer-tagline">Navigate. Collaborate. Grow.</div>
+</footer>
+
+<script>
+    function joinWaitlist() {
+        const email = document.getElementById('emailInput').value;
+        if (!email || !email.includes('@')) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        alert('You\'re on the list! Founding member pricing is yours. Welcome to PortSouth.');
+        document.getElementById('emailInput').value = '';
+    }
+
+    function joinWaitlist2() {
+        const email = document.getElementById('emailInput2').value;
+        if (!email || !email.includes('@')) {
+            alert('Please enter a valid email address.');
+            return;
+        }
+        alert('You\'re on the list! Founding member pricing is yours. Welcome to PortSouth.');
+        document.getElementById('emailInput2').value = '';
+    }
+</script>
+
+</body>
+</html>
