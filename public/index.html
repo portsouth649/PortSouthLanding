@@ -406,7 +406,32 @@
             font-size: 13px;
             color: #c9a84c;
             letter-spacing: 1px;
-        }
+        }.founder-counter {
+    margin-top: 20px;
+}
+
+.counter-number {
+    font-size: 14px;
+    color: #4db8ff;
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.counter-bar {
+    width: 280px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    margin: 0 auto 16px;
+}
+
+.counter-fill {
+    height: 100%;
+    width: 100%;
+    background: #4db8ff;
+    border-radius: 2px;
+    transition: width 0.3s;
+}
     </style>
 </head>
 <body>
@@ -435,7 +460,11 @@
         <input type="email" placeholder="Enter your email address" id="emailInput" />
         <button class="waitlist-btn" onclick="joinWaitlist()">Claim My Spot</button>
     </div>
-    <p class="hero-note">Founding members get <span>40% off launch pricing — forever.</span> No credit card required.</p>
+    <div class="founder-counter">
+    <div class="counter-number"><span id="spotsLeft">100</span> founding member spots remaining</div>
+    <div class="counter-bar"><div class="counter-fill" id="counterFill"></div></div>
+    <p class="hero-note">Founding members lock in <span>40% off Platinum and Diamond — forever.</span> No credit card required.</p>
+</div>
 </section>
 
 <section class="problem" id="features">
