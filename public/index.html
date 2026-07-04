@@ -288,10 +288,10 @@
         }
 
         .pricing-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
 
         .pricing-card {
             background: rgba(255,255,255,0.03);
@@ -429,7 +429,7 @@
 <section class="hero" id="waitlist">
     <div class="hero-badge">Now Accepting Founding Members</div>
     <h1>Your AI Executive Team.<br><span>Fraction of the Cost.</span><br>All of the Expertise.</h1>
-    <p>Stop wearing every hat alone. PortSouth gives coastal and maritime small businesses a complete AI powered executive team — strategy, finance, marketing, operations, and more — ready to work the moment you log in.</p>
+    <p>Stop wearing every hat alone. PortSouth gives small businesses a complete AI powered executive team — strategy, finance, marketing, operations, and more — ready to work the moment you log in.</p>
 
     <div class="waitlist-form">
         <input type="email" placeholder="Enter your email address" id="emailInput" />
@@ -516,43 +516,60 @@
 <section class="pricing" id="pricing">
     <div class="section-label">Pricing</div>
     <h2>Simple, transparent pricing</h2>
-    <p>Choose the plan that fits where your business is right now. Upgrade anytime.</p>
+    <p>Start free for 30 days. No credit card required. Upgrade when you're ready.</p>
 
     <div class="pricing-grid">
         <div class="pricing-card">
-            <div class="pricing-tier">STARTER</div>
-            <div class="pricing-price">$49<span>/mo</span></div>
-            <div class="pricing-desc">Perfect for solo operators just getting started with AI support.</div>
+            <div class="pricing-tier">FREE TRIAL</div>
+            <div class="pricing-price">$0<span>/30 days</span></div>
+            <div class="pricing-desc">Full simulated experience of the PortSouth Workstation. No commitment, no credit card.</div>
+            <ul class="pricing-features">
+                <li>Full platform access</li>
+                <li>Meet your executive team</li>
+                <li>Industry template included</li>
+                <li>Rolls into Explorer after 30 days</li>
+            </ul>
+        </div>
+
+        <div class="pricing-card">
+            <div class="pricing-tier">EXPLORER</div>
+            <div class="pricing-price">$20<span>/mo</span></div>
+            <div class="pricing-desc">Perfect for solo operators ready to put their first AI executives to work.</div>
             <ul class="pricing-features">
                 <li>3 AI executives</li>
+                <li>Ready made industry template</li>
                 <li>Daily briefings</li>
-                <li>Industry calibration</li>
                 <li>Email support</li>
             </ul>
         </div>
+
         <div class="pricing-card featured">
             <div class="pricing-badge">MOST POPULAR</div>
-            <div class="pricing-tier">PROFESSIONAL</div>
-            <div class="pricing-price">$99<span>/mo</span></div>
-            <div class="pricing-desc">The full executive team for growing businesses ready to scale.</div>
+            <div class="pricing-tier">PLATINUM</div>
+            <div class="pricing-price">$50<span>/mo</span></div>
+            <div class="pricing-desc">The full executive team for growing businesses ready to scale without the overhead.</div>
             <ul class="pricing-features">
                 <li>All 7 AI executives</li>
                 <li>Voice daily briefings</li>
                 <li>Lead and booking tracking</li>
-                <li>Priority support</li>
                 <li>Custom workstation</li>
+                <li>Priority support</li>
+                <li>Advanced analytics</li>
             </ul>
         </div>
+
         <div class="pricing-card">
-            <div class="pricing-tier">ENTERPRISE</div>
-            <div class="pricing-price">$199<span>/mo</span></div>
-            <div class="pricing-desc">For established businesses needing deeper customization and control.</div>
+            <div class="pricing-tier">DIAMOND</div>
+            <div class="pricing-price">$150<span>/mo</span></div>
+            <div class="pricing-desc">Everything PortSouth has to offer. No ceiling, no limits, full power.</div>
             <ul class="pricing-features">
-                <li>Everything in Professional</li>
+                <li>Everything in Platinum</li>
                 <li>White label options</li>
                 <li>API access</li>
+                <li>Custom AI agent training</li>
                 <li>Dedicated onboarding</li>
                 <li>Custom integrations</li>
+                <li>Founding member pricing available</li>
             </ul>
         </div>
     </div>
